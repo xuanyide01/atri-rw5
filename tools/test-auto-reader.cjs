@@ -4,6 +4,8 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
 const root=path.resolve(__dirname,'..'),graph=JSON.parse(fs.readFileSync(path.join(root,'src/common/graph.js'),'utf8').replace(/^export const graph=/,'').trim().replace(/;$/,'')),engine=require('../runtime/story-engine.cjs');
 const page=fs.readFileSync(path.join(root,'tools/ui-script.txt'),'utf8').replace(/<\/?script>/g,'').replace(/^import .*;\r?\n/gm,'').replace('export default','globalThis.page =');
 const helper=fs.readFileSync(path.join(root,'src/common/auto-reader.js'),'utf8').replace(/export /g,'');
+const musicHelper=fs.readFileSync(path.join(root,'src/common/title-music.js'),'utf8').replace(/export /g,'');
+const openingHelper=fs.readFileSync(path.join(root,'src/common/opening.js'),'utf8').replace(/export /g,'');
 const passed=[];
 function model(settings={}){
  let now=0,id=0;const timers=new Map(),saved=new Map([['atri_rw5_settings_v1',JSON.stringify(settings)]]),messages=[];
@@ -11,8 +13,9 @@ function model(settings={}){
  const deletes=[];
  const storage={get(args){args.success(saved.get(args.key)||args.default||'');if(args.complete)args.complete();},set(args){if(args.value===''){deletes.push(args);return;}saved.set(args.key,args.value);if(args.success)args.success();if(args.complete)args.complete();}};
  const file={readText(args){clock.setTimeout(()=>args.success({text:fs.readFileSync(path.join(root,'src',args.uri),'utf8')}),2);}};
- const sandbox={...engine,startTrue:undefined,enterTrue:engine.startTrue,graph,storage,file,prompt:{showToast(){}},console:{log:(...x)=>messages.push(x.join(' ')),error(){}},...clock};
- vm.runInNewContext(helper+'\n'+page,sandbox);
+ const audio={autoplay:false,loop:false,src:'',currentTime:0,play(){if(this.onplay)this.onplay();},stop(){if(this.onstop)this.onstop();}};
+ const sandbox={...engine,startTrue:undefined,enterTrue:engine.startTrue,graph,storage,file,audio,prompt:{showToast(){}},console:{log:(...x)=>messages.push(x.join(' ')),error(){}},...clock};
+ vm.runInNewContext(helper+'\n'+musicHelper+'\n'+openingHelper+'\n'+page,sandbox);
  const component=sandbox.page,ui=Object.assign({},JSON.parse(JSON.stringify(component.private)));
  for(const [key,value] of Object.entries(component))if(typeof value==='function')ui[key]=value.bind(ui);
  ui.$element=()=>({scrollTo(){}});ui.$app={exit(){ui.onDestroy();}};ui.onInit();
@@ -28,7 +31,7 @@ test('menus and save/load selection pause, then resume with a fresh timer',()=>{
 test('choices never auto-select; manual selection resumes typing and auto',()=>{const m=model(),u=m.ui;m.line();u.autoEnabled=true;const node=Object.entries(graph.nodes).find(([,n])=>n.choices.length);u.session.node=node[0];u.session.index=node[1].count;u.session.flag=0;u.renderFrame();assert.equal(u.mode,'choice');const before=JSON.stringify(u.session);m.tick(60000);assert.equal(JSON.stringify(u.session),before);assert(u.autoEnabled);const pick=u.options.findIndex(x=>!x.disabled);assert(pick>=0);u.pick(pick);m.tick(2);assert.equal(u.mode,'play');assert(u.autoEnabled);m.tick(u.fullText.length*30+m.wait(u.autoSpeed,u.fullText.length));assert(m.messages.some(x=>x.startsWith('ATRI_RW5 auto advance')));});
 test('touch hold and drag suspend progression without treating scroll as click',()=>{const m=model(),u=m.ui;m.line('长段落'.repeat(40));u.autoEnabled=true;u.armAuto();u.dialogueTouchStart({touches:[{clientX:300,clientY:420}]});m.tick(20000);assert.equal(u.session.index,0);u.dialogueTouchMove({touches:[{clientX:300,clientY:340}]});u.dialogueTouchEnd();u.dialogueTap();assert.equal(u.session.index,0);u.dialogueScrolled();m.tick(m.wait(1,u.fullText.length)-1);assert.equal(u.session.index,0);m.tick(1);assert.equal(u.session.index,1);});
 test('background suspends timers, foreground restarts reading wait',()=>{const m=model(),u=m.ui;m.line();u.autoEnabled=true;u.armAuto();m.tick(400);u.onHide();m.tick(60000);assert.equal(u.session.index,0);u.onShow();m.tick(1499);assert.equal(u.session.index,0);m.tick(1);assert.equal(u.session.index,1);});
-test('previous, title, ending, error and destruction cancel automatic reading',()=>{for(const action of ['goBack','toTitle','fail','onDestroy','ending']){const m=model(),u=m.ui;m.line();u.autoEnabled=true;u.armAuto();if(action==='ending'){u.session.node='@title';u.renderFrame();}else u[action]('test');const before=JSON.stringify(u.session);m.tick(60000);assert(!u.autoEnabled,action);assert.equal(JSON.stringify(u.session),before,action);assert.equal(m.timers.size,0,action);}});
+test('previous, title, ending, error and destruction cancel automatic reading',()=>{for(const action of ['goBack','toTitle','fail','onDestroy','ending']){const m=model(),u=m.ui;m.line();u.autoEnabled=true;u.armAuto();if(action==='ending'){u.session.node='@title';u.renderFrame();}else u[action]('test');const before=JSON.stringify(u.session);m.tick(60000);assert(!u.autoEnabled,action);assert.equal(JSON.stringify(u.session),before,action);assert.equal(u._autoTimer,null,action);assert.equal(u.timer,null,action);if(action!=='toTitle')assert.equal(m.timers.size,0,action);}});
 test('cancelled callbacks cannot advance even when delivered late',()=>{const m=model(),u=m.ui;m.line();u.autoEnabled=true;u.armAuto();const stale=m.timers.get(u._autoTimer).fn;u.showMenu();u.resume();stale();assert.equal(u.session.index,0);assert(u._autoTimer!==null);u.loading=true;m.tick(1500);assert.equal(u.session.index,0);});
 test('save deletion requires a separate tap and cancellation preserves the slot',()=>{
  const m=model(),u=m.ui;m.line();

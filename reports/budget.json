@@ -1,0 +1,186 @@
+{
+  "limits": {
+    "maxBytes": 25000000,
+    "maxEntries": 4100
+  },
+  "maxSpecFits": false,
+  "maxSpec": {
+    "name": "MaxSpec_Reference",
+    "description": "上限探测（超预算）：432x243 JPEG q=90 + 全角色 420px RGBA32 + 48k BGM + 432x243@6fps OP",
+    "breakdownBytes": {
+      "storyChunks277": 512360,
+      "fontSubset": 583335,
+      "uiCodeAndManifests": 202604,
+      "backgroundsAndCGs": 12308106,
+      "portraitsAllCast": 85150279,
+      "titleBgmOpus": 891054,
+      "openingAudioOpus": 492001,
+      "openingVideoKeyframes": 5451189,
+      "zipAndR1SignatureOverhead": 227490
+    },
+    "specs": {
+      "bgCg": "432x243_q90",
+      "portraits": "h420_rgba32",
+      "titleBgm": "opus48k",
+      "openingAudio": "audioOpus40k",
+      "openingVideo": "432x243@6fps_q62"
+    },
+    "totalEntries": 2009,
+    "entryLimit": 4100,
+    "totalBytes": 105818418,
+    "byteLimit": 25000000,
+    "headroomBytes": -80818418,
+    "fitsBudget": false
+  },
+  "recommendedOptions": [
+    {
+      "name": "Option_A_FullCast_FullDiff_25MB",
+      "description": "方案 A（推荐·全角色全差分零删减）：432x243 JPEG q=80 + 全7角色773组(751张) 310px 192色 PNG(1:1对齐310px显示框) + 32k BGM + 224x126@4fps q=62 OP",
+      "breakdownBytes": {
+        "storyChunks277": 512360,
+        "fontSubset": 583335,
+        "uiCodeAndManifests": 202604,
+        "backgroundsAndCGs": 8357294,
+        "portraitsAllCast": 12017654,
+        "titleBgmOpus": 631890,
+        "openingAudioOpus": 394193,
+        "openingVideoKeyframes": 1394760,
+        "zipAndR1SignatureOverhead": 207360
+      },
+      "specs": {
+        "bgCg": "432x243_q80",
+        "portraits": "h310_192c",
+        "titleBgm": "opus32k",
+        "openingAudio": "audioOpus32k",
+        "openingVideo": "224x126@4fps_q62"
+      },
+      "totalEntries": 1826,
+      "entryLimit": 4100,
+      "totalBytes": 24301450,
+      "byteLimit": 25000000,
+      "headroomBytes": 698550,
+      "fitsBudget": true
+    },
+    {
+      "name": "Option_B_HD_PrunedMinorDiff",
+      "description": "方案 B（BG/立绘/OP更高画质·精简低频差分）：432x243 JPEG q=85 + 全7角色 360px 256色 PNG(保留>=3次差分与全服装姿势) + 32k BGM + 320x180@5fps q=62 OP",
+      "breakdownBytes": {
+        "storyChunks277": 512360,
+        "fontSubset": 583335,
+        "uiCodeAndManifests": 202604,
+        "backgroundsAndCGs": 9833865,
+        "portraitsAllCast": 9391798,
+        "titleBgmOpus": 631890,
+        "openingAudioOpus": 394193,
+        "openingVideoKeyframes": 2927309,
+        "zipAndR1SignatureOverhead": 185140
+      },
+      "specs": {
+        "bgCg": "432x243_q85",
+        "portraits": "h360_256c_pruned_refs_ge3",
+        "titleBgm": "opus32k",
+        "openingAudio": "audioOpus32k",
+        "openingVideo": "320x180@5fps_q62"
+      },
+      "totalEntries": 1624,
+      "entryLimit": 4100,
+      "totalBytes": 24662494,
+      "byteLimit": 25000000,
+      "headroomBytes": 337506,
+      "fitsBudget": true
+    },
+    {
+      "name": "Option_A_432x286_Variant",
+      "description": "方案 A-432x286变体（全差分零删减）：432x286 JPEG q=80 + 全7角色773组(751张) 310px 192色 PNG + 32k BGM + 224x126@4fps q=62 OP",
+      "breakdownBytes": {
+        "storyChunks277": 512360,
+        "fontSubset": 583335,
+        "uiCodeAndManifests": 202604,
+        "backgroundsAndCGs": 8731439,
+        "portraitsAllCast": 12017654,
+        "titleBgmOpus": 631890,
+        "openingAudioOpus": 394193,
+        "openingVideoKeyframes": 1394760,
+        "zipAndR1SignatureOverhead": 207360
+      },
+      "specs": {
+        "bgCg": "432x286_q80",
+        "portraits": "h310_192c",
+        "titleBgm": "opus32k",
+        "openingAudio": "audioOpus32k",
+        "openingVideo": "224x126@4fps_q62"
+      },
+      "totalEntries": 1826,
+      "entryLimit": 4100,
+      "totalBytes": 24675595,
+      "byteLimit": 25000000,
+      "headroomBytes": 324405,
+      "fitsBudget": true
+    },
+    {
+      "name": "Option_C_SafeMargin_FullDiff",
+      "description": "方案 C（稳妥大余量·全差分零删减）：432x243 JPEG q=80 + 全7角色773组(752张) 300px 192色 PNG + 32k BGM + 224x126@4fps q=55 OP",
+      "breakdownBytes": {
+        "storyChunks277": 512360,
+        "fontSubset": 583335,
+        "uiCodeAndManifests": 202604,
+        "backgroundsAndCGs": 8357294,
+        "portraitsAllCast": 11479455,
+        "titleBgmOpus": 631890,
+        "openingAudioOpus": 394193,
+        "openingVideoKeyframes": 1267502,
+        "zipAndR1SignatureOverhead": 207470
+      },
+      "specs": {
+        "bgCg": "432x243_q80",
+        "portraits": "h300_192c",
+        "titleBgm": "opus32k",
+        "openingAudio": "audioOpus32k",
+        "openingVideo": "224x126@4fps_q55"
+      },
+      "totalEntries": 1827,
+      "entryLimit": 4100,
+      "totalBytes": 23636103,
+      "byteLimit": 25000000,
+      "headroomBytes": 1363897,
+      "fitsBudget": true
+    }
+  ],
+  "selectedOption": "Option_A_FullCast_FullDiff_25MB",
+  "actualStop1": {
+    "backgroundsAndCGs": {
+      "files": 405,
+      "bytes": 8379824,
+      "size": [
+        432,
+        243
+      ],
+      "quality": 80
+    },
+    "portraitsAllCast": {
+      "files": 751,
+      "bytes": 9731830,
+      "maxHeight": 310,
+      "palette": 192
+    },
+    "titleBgmOpus": {
+      "path": "/common/title-bgm.opus",
+      "bitrate": "32k",
+      "durationMs": 118510,
+      "bytes": 631890
+    },
+    "openingAudioOpus": {
+      "path": "/common/opening-bgm.opus",
+      "bitrate": "32k",
+      "durationMs": 97620,
+      "bytes": 394193
+    },
+    "openingVideoKeyframes": {
+      "files": 464,
+      "bytes": 3899658,
+      "width": 432,
+      "height": 243,
+      "fps": 5
+    }
+  }
+}

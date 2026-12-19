@@ -1,11 +1,23 @@
-require('./check-portrait-policy.cjs');
+require('./check-hd-policy.cjs');
 // Keep the compiler version used by the supplied working physical-watch app.
 const fs=require('fs'),path=require('path');
 const watchConfig=path.resolve('src/config-watch.json');
 if(!fs.existsSync(watchConfig))throw Error('src/config-watch.json is required to generate the watch manifest');
 JSON.parse(fs.readFileSync(watchConfig,'utf8'));
-const toolkit=process.env.WATCH_COMPAT_TOOLKIT||path.join(__dirname,'compat-toolkit/node_modules/aiot-toolkit');
-if(!fs.existsSync(path.join(toolkit,'package.json')))throw Error('Install the compatible compiler: npm install --prefix tools/compat-toolkit --ignore-scripts');
+const toolkitCandidates=[
+ path.join(__dirname,'compat-toolkit/node_modules/aiot-toolkit'),
+ 'D:/codex/移植项目/shinuyakata-rw5/源码/tools/compat-toolkit/node_modules/aiot-toolkit',
+ process.env.WATCH_COMPAT_TOOLKIT,
+ 'D:/DSH/baseline/node_modules/aiot-toolkit',
+].filter(Boolean);
+const toolkit=toolkitCandidates.find(d=>{
+ try{
+  if(!fs.existsSync(path.join(d,'package.json')))return false;
+  require(require.resolve('sharp',{paths:[d]}));
+  return true;
+ }catch{return false;}
+})||toolkitCandidates.find(d=>fs.existsSync(path.join(d,'package.json')));
+if(!toolkit||!fs.existsSync(path.join(toolkit,'package.json')))throw Error('Install the compatible compiler aiot-toolkit 1.1.0');
 if(JSON.parse(fs.readFileSync(path.join(toolkit,'package.json'),'utf8')).version!=='1.1.0')throw Error('Compatible compiler must be aiot-toolkit 1.1.0');
 const {compile}=require(path.join(toolkit,'lib/commands/compile'));
 // The resource plugin otherwise requantizes every PNG larger than 10KB and
@@ -29,6 +41,6 @@ require.cache[resourcePath]=resourceModule;resourceModule._compile(resourceCode.
  // Use the release wrapping that resolved the earlier Summer Pockets install issue.
  const packaging=await require('./repack-rpk.cjs').repackRpk(file,file,toolkit);
  console.log('R1_PACKAGING',JSON.stringify(packaging));
- const bytes=fs.statSync(file).size;if(bytes>10500000)throw Error('Atri-only package exceeds the 10,500,000-byte cap: '+bytes);
+ const bytes=fs.statSync(file).size;if(bytes>25000000)throw Error('HD package exceeds the 25,000,000-byte cap: '+bytes);
  console.log('BUILD_OUTPUT',name,bytes);
 })().catch(e=>{console.error(e);process.exitCode=1;});

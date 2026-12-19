@@ -1,7 +1,7 @@
 """Display-only portrait geometry; encoded image pixels remain unchanged."""
 import math
 
-SCENE_HEIGHT = 286
+SCENE_HEIGHT = 243
 PORTRAIT_HEIGHT = 310
 
 def aligned_sprite(sprite, image_size, single=False):

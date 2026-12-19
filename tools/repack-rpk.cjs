@@ -58,7 +58,7 @@ async function repackRpk(input,output,toolkit){
    throw Error('ZIP entry bytes changed');
   await JSZip.loadAsync(signed,{checkCRC32:true});
  }
- if(signed.length>15000000)throw Error('Package exceeds 15,000,000 bytes');
+ if(signed.length>25000000)throw Error('Package exceeds 25,000,000 bytes');
  fs.writeFileSync(output,signed);
  return {bytes:signed.length,sha256:crypto.createHash('sha256').update(signed).digest('hex'),extraZipCommentBytes:extra};
 }

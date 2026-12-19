@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "freshTitleHidesTrueEnd": true,
+  "initialTitleHasNoAtri": true,
+  "allClearUnlocksTitleAtri": true,
+  "originalGoodAndBadUnlockPreserved": true,
+  "completedMainProgressShowsTrueEndOnReturn": true,
+  "oldProgressLoads": true
+}

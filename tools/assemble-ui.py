@@ -15,6 +15,6 @@ import re
 # without extra centering inside a wider image box shifting the left edge.
 for css,name in [('true','true_end'),('start','start'),('load','load'),('gallery','gallery'),('exit','exit')]:
     with Image.open(root/'src/common'/('title_'+name+'.png')) as image:
-        width=round(image.width*30/image.height)
-    style=re.sub(r'\.title-'+css+r'\{[^}]+\}',f'.title-{css}{{width:{width}px;height:30px;object-fit:contain;}}',style)
+        width=round(image.width*28/image.height)
+    style=re.sub(r'\.title-'+css+r'\{[^}]+\}',f'.title-{css}{{width:{width}px;height:28px;object-fit:contain;}}',style)
 (root/'src/pages/index/index.ux').write_text(template+(root/'tools/ui-script.txt').read_text('utf8')+'\n<style>'+style+'</style>\n',encoding='utf8')
